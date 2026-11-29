@@ -1,4 +1,4 @@
-Credits to gemini for help. # SimpleCam146
+Credits to gemini for help. Dont forget to extract. # SimpleCam146
 
 A lightweight, standalone desktop smooth camera mod for **Beat Saber 1.46.0+** (Unity 6 URP) with **zero external mod dependencies** (no BSML, SiraUtil, or Camera2 required).
 
