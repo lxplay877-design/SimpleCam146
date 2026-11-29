@@ -3,12 +3,13 @@ Credits to gemini for help. # SimpleCam146
 A lightweight, standalone desktop smooth camera mod for **Beat Saber 1.46.0+** (Unity 6 URP) with **zero external mod dependencies** (no BSML, SiraUtil, or Camera2 required).
 
 ## Features
-- **Custom FOV & Smoothing:** Smooths first-person head movement (`PosSmooth` / `RotSmooth`) and lets you set any field of view (`FOV`).
-- **Horizon Lock (`ForceUpright`):** Keeps the camera horizon level when tilting your head.
-- **Third-Person Camera Mode:** Switch to a fixed third-person camera with customizable X/Y/Z position and rotation.
-- **Desktop Wall & UI Hiding:** Hide walls (`HideWalls`) or HUD (`HideUI`) on your desktop recording while keeping them visible in your VR headset.
+- **First-Person Smooth Camera:** Smooths VR head movement (`PosSmooth` / `RotSmooth`), locks the horizon (`ForceUpright`), and lets you customize `FOV`.
+- **Third-Person Camera Mode:** Lock the camera to any custom X/Y/Z world position and rotation angle.
+- **Beat & NPS Dynamic Cinematic Mode (`CinematicMode`):** Automatically syncs camera cuts to the song's BPM and live Notes Per Second (NPS)—sweeping from high crane shots during calm intros to low upward angles, diagonal dives, and occasional wide stage-front hero angles during intense drops and high-NPS streams, complete with bass-reactive zoom pulses.
+- **Solo Vanilla Avatar Support (`ShowAvatar`):** Clones your customized vanilla Beat Saber avatar into Solo mode (hidden in your VR headset, visible on your desktop third-person/cinematic camera).
+- **Desktop Wall & UI Hiding:** Hide walls (`HideWalls`) or HUD (`HideUI`) on your desktop recording while keeping them visible in VR.
 - **Full Blue Fog & Bloom:** Automatically syncs Beat Saber's native `MainEffectController` and `BloomPrePass` so menu fog and level lighting render properly.
-- **Live Config Reload:** Edit `UserData/SimpleCam146.json` while the game is running—changes apply automatically every 1 second on save.
+- **Live Config Reload:** Edit `UserData/SimpleCam146.json` while the game is running—changes apply automatically every 1 second on save (`Ctrl + S`).
 
 ---
 
@@ -37,10 +38,11 @@ A lightweight, standalone desktop smooth camera mod for **Beat Saber 1.46.0+** (
 3. Save and close the file.
 
 ### 3. Install `SimpleCam146`
-1. Download both **`SimpleCam146.dll`** and **`SimpleCam146.json`** from the [Releases](../../releases) page.
+1. Download **both** **`SimpleCam146.dll`** and **`SimpleCam146.json`** from the [Releases](../../releases) page.
 2. Place **`SimpleCam146.dll`** inside `Beat Saber/Plugins/`.
 3. Place **`SimpleCam146.json`** inside `Beat Saber/UserData/`.
 4. **Important:** In Beat Saber's in-game **Settings → Graphics**, make sure **Smooth Camera** is turned **OFF** so it does not conflict with `SimpleCam146`.
+5. **To show your avatar in Solo / Cinematic Mode:** Click **Avatar** (Edit Avatar) on the main menu once after launching so Beat Saber loads your customized avatar meshes and colors into memory.
 
 ---
 
@@ -48,6 +50,27 @@ A lightweight, standalone desktop smooth camera mod for **Beat Saber 1.46.0+** (
 
 Open `Beat Saber/UserData/SimpleCam146.json` in Notepad or VS Code and press **Ctrl + S** to apply changes live in-game:
 
+| Setting | Description |
+| :--- | :--- |
+| **`FOV`** | Base camera field of view in degrees (e.g., `92.0`, `95.0`, `105.0`). |
+| **`PosSmooth`** | First-person position smoothing speed (lower = smoother, higher = snappier). |
+| **`RotSmooth`** | First-person rotation smoothing speed. |
+| **`ForceUpright`** | `true` keeps the first-person horizon level (`Z` roll locked at `0`). |
+| **`ThirdPerson`** | `true` uses a fixed third-person camera (`PosX/Y/Z` & `RotX/Y/Z`). Ignored in first-person (`false`). |
+| **`CinematicMode`** | `true` enables BPM- & NPS-synced dynamic camera angles and bass zoom pulses during songs. |
+| **`CinematicSwitchSeconds`** | Base phrase duration tuning for cinematic camera sweeps (default `6.0`). |
+| **`CinematicMoveSpeed`** | How smoothly the camera glides into each cinematic angle and zoom level (default `1.6`). |
+| **`ShowAvatar`** | `true` displays your vanilla avatar on the desktop camera (click **Avatar** in the menu once for Solo mode). |
+| **`PosX` / `PosY` / `PosZ`** | Camera world coordinates when `ThirdPerson` is `true` (ignored in first-person). |
+| **`RotX` / `RotY` / `RotZ`** | Camera pitch, yaw, and roll angles when `ThirdPerson` is `true` (ignored in first-person). |
+| **`HideWalls`** | `true` hides walls on the desktop window while keeping them visible in VR. |
+| **`HideUI`** | `true` hides the in-game HUD on the desktop window. |
+
+---
+
+## Ready-to-Use JSON Presets
+
+### Default First-Person Mode
 ```json
 {
   "FOV": 95.0,
@@ -55,10 +78,14 @@ Open `Beat Saber/UserData/SimpleCam146.json` in Notepad or VS Code and press **C
   "RotSmooth": 5.0,
   "ForceUpright": true,
   "ThirdPerson": false,
+  "CinematicMode": false,
+  "CinematicSwitchSeconds": 6.0,
+  "CinematicMoveSpeed": 1.6,
+  "ShowAvatar": false,
   "PosX": 0.0,
-  "PosY": 1.6,
-  "PosZ": -2.2,
-  "RotX": 10.0,
+  "PosY": 1.85,
+  "PosZ": -2.4,
+  "RotX": 12.0,
   "RotY": 0.0,
   "RotZ": 0.0,
   "HideWalls": false,
@@ -66,14 +93,71 @@ Open `Beat Saber/UserData/SimpleCam146.json` in Notepad or VS Code and press **C
 }
 ```
 
-| Setting | Description |
-| :--- | :--- |
-| **`FOV`** | Desktop camera field of view in degrees (e.g., `90.0`, `95.0`, `105.0`). |
-| **`PosSmooth`** | First-person position smoothing speed (lower = smoother, higher = snappier). |
-| **`RotSmooth`** | First-person rotation smoothing speed. |
-| **`ForceUpright`** | `true` keeps the camera roll (`Z` rotation) locked at `0` for a level horizon. |
-| **`ThirdPerson`** | `true` switches from first-person to a fixed third-person camera. |
-| **`PosX` / `PosY` / `PosZ`** | Camera world coordinates when `ThirdPerson` is `true`. |
-| **`RotX` / `RotY` / `RotZ`** | Camera pitch, yaw, and roll angles when `ThirdPerson` is `true`. |
-| **`HideWalls`** | `true` hides walls on the desktop window while keeping them visible in VR. |
-| **`HideUI`** | `true` hides the in-game HUD on the desktop window. |
+### Classic Centered Third-Person (With Avatar)
+```json
+{
+  "FOV": 92.0,
+  "PosSmooth": 10.0,
+  "RotSmooth": 5.0,
+  "ForceUpright": true,
+  "ThirdPerson": true,
+  "CinematicMode": false,
+  "CinematicSwitchSeconds": 6.0,
+  "CinematicMoveSpeed": 1.6,
+  "ShowAvatar": true,
+  "PosX": 0.0,
+  "PosY": 1.85,
+  "PosZ": -2.4,
+  "RotX": 12.0,
+  "RotY": 0.0,
+  "RotZ": 0.0,
+  "HideWalls": false,
+  "HideUI": false
+}
+```
+
+### Over-the-Right-Shoulder Third-Person
+```json
+{
+  "FOV": 88.0,
+  "PosSmooth": 10.0,
+  "RotSmooth": 5.0,
+  "ForceUpright": true,
+  "ThirdPerson": true,
+  "CinematicMode": false,
+  "CinematicSwitchSeconds": 6.0,
+  "CinematicMoveSpeed": 1.6,
+  "ShowAvatar": true,
+  "PosX": 1.15,
+  "PosY": 1.75,
+  "PosZ": -2.1,
+  "RotX": 10.0,
+  "RotY": -22.0,
+  "RotZ": 0.0,
+  "HideWalls": false,
+  "HideUI": false
+}
+```
+
+### Beat & NPS Dynamic Cinematic Mode
+```json
+{
+  "FOV": 92.0,
+  "PosSmooth": 10.0,
+  "RotSmooth": 5.0,
+  "ForceUpright": true,
+  "ThirdPerson": true,
+  "CinematicMode": true,
+  "CinematicSwitchSeconds": 6.0,
+  "CinematicMoveSpeed": 1.6,
+  "ShowAvatar": true,
+  "PosX": 0.0,
+  "PosY": 1.85,
+  "PosZ": -2.4,
+  "RotX": 12.0,
+  "RotY": 0.0,
+  "RotZ": 0.0,
+  "HideWalls": false,
+  "HideUI": false
+}
+```
